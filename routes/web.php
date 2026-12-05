@@ -1,7 +1,11 @@
 <?php
 
 use App\Http\Controllers\AuthController;
+use App\Http\Controllers\CommentController;
+use App\Http\Controllers\FavoriteController;
 use App\Http\Controllers\MovieController;
+use App\Http\Controllers\ProfileController;
+use App\Http\Controllers\RatingController;
 use Illuminate\Support\Facades\Route;
 
 
@@ -24,3 +28,19 @@ Route::middleware('guest')->group(function () {
 Route::post('/logout', [AuthController::class, 'logout'])
     ->middleware('auth')
     ->name('logout');
+
+    Route::post('/movies/{movie:slug}/ratings', [RatingController::class, 'store'])
+    ->middleware('auth')
+    ->name('movies.ratings.store');
+
+Route::post('/movies/{movie:slug}/comments', [CommentController::class, 'store'])
+    ->middleware('auth')
+    ->name('movies.comments.store');
+
+    Route::post('/movies/{movie:slug}/favorite', [FavoriteController::class, 'toggle'])
+    ->middleware('auth')
+    ->name('movies.favorite.toggle');
+
+    Route::get('/profile', [ProfileController::class, 'show'])
+    ->middleware('auth')
+    ->name('profile.show');

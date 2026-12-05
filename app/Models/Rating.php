@@ -8,6 +8,11 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 class Rating extends Model
 {
     //
+    protected $fillable = [
+    'user_id',
+    'movie_id',
+    'rating_value',
+];
     public function user(): BelongsTo
 {
     return $this->belongsTo(User::class);

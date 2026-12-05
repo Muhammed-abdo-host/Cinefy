@@ -13,9 +13,26 @@
         <header class="site-header">
             <a class="brand" href="{{ route('home') }}">CineFy</a>
 
-            <nav>
-                <a href="{{ route('home') }}">Movies</a>
-            </nav>
+            <nav class="site-nav">
+    <a href="{{ route('home') }}">Movies</a>
+
+    @guest
+        <a href="{{ route('login') }}">Log in</a>
+        <a href="{{ route('register') }}">Register</a>
+    @endguest
+
+    @auth
+        <span class="user-greeting">
+        <a href="{{ route('profile.show') }}">My profile</a>
+            Hi, {{ auth()->user()->username }}
+        </span>
+
+        <form class="logout-form" method="POST" action="{{ route('logout') }}">
+            @csrf
+            <button type="submit">Log out</button>
+        </form>
+    @endauth
+</nav>
         </header>
 
         <div class="page-content">

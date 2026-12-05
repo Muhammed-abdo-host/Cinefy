@@ -37,7 +37,23 @@ public function show(Movie $movie)
 {
     $movie->load('genre');
 
-    return view('movies.show', compact('movie'));
+    $averageRating = $movie->ratings()->avg('rating_value');
+
+    $myRating = $movie->ratings()
+        ->where('user_id', auth()->id())
+        ->value('rating_value');
+
+        $comments = $movie->comments()
+    ->with('user')
+    ->latest()
+    ->paginate(10);
+
+$isFavorite = auth()->check()
+    && auth()->user()->favorites()
+        ->where('movie_id', $movie->id)
+        ->exists();
+
+    return view('movies.show', compact('movie', 'averageRating', 'myRating','comments','isFavorite'));
 }
 
 }
