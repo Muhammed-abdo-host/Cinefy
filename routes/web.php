@@ -44,3 +44,6 @@ Route::post('/movies/{movie:slug}/comments', [CommentController::class, 'store']
     Route::get('/profile', [ProfileController::class, 'show'])
     ->middleware('auth')
     ->name('profile.show');
+Route::put('/profile', [ProfileController::class, 'update'])
+    ->middleware('auth')
+    ->name('profile.update');

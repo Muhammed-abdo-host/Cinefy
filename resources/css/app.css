@@ -477,3 +477,42 @@ h1 {
         grid-template-columns: 1fr;
     }
 }
+.profile-form {
+    display: grid;
+    gap: 14px;
+    max-width: 480px;
+    margin: 24px 0 32px;
+}
+
+.profile-form button {
+    justify-self: start;
+    padding: 11px 16px;
+    border: 0;
+    border-radius: 8px;
+    background: #f0b35a;
+    color: #101116;
+    font-weight: bold;
+    cursor: pointer;
+}
+.profile-avatar {
+    width: 120px;
+    height: 120px;
+    margin: 16px 0;
+    border-radius: 50%;
+    object-fit: cover;
+}
+.cropper-wrap {
+    width: min(100%, 420px);
+    height: 360px;
+    margin: 16px 0;
+    background: #101116;
+}
+
+.cropper-wrap[hidden] {
+    display: none;
+}
+
+.cropper-wrap img {
+    display: block;
+    max-width: 100%;
+}

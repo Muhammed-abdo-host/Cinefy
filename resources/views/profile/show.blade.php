@@ -2,6 +2,71 @@
     <section class="profile-heading">
         <h1>{{ $user->username }}'s profile</h1>
         <p>{{ $user->email }}</p>
+        @if (session('status'))
+    <p class="status-message">{{ session('status') }}</p>
+@endif
+@if ($user->profile_image)
+    <img
+        class="profile-avatar"
+        src="{{ asset('storage/' . $user->profile_image) }}"
+        alt="Profile image for {{ $user->username }}"
+    >
+@endif
+<form
+    id="profile-form"
+    class="profile-form"
+    method="POST"
+    action="{{ route('profile.update') }}"
+    enctype="multipart/form-data"
+>
+<label class="form-field">
+    <span>Profile image</span>
+    <input
+    id="profile-image-input"
+    type="file"
+    name="profile_image"
+    accept=".jpg,.jpeg,.png,.webp"
+>
+
+<div id="cropper-wrap" class="cropper-wrap" hidden>
+    <img id="cropper-image" alt="Adjust your profile image">
+</div>
+</label>
+@error('profile_image')
+    <p class="form-error">{{ $message }}</p>
+@enderror
+  @csrf
+    @method('PUT')
+
+    <label class="form-field">
+        <span>Username</span>
+        <input
+            name="username"
+            value="{{ old('username', $user->username) }}"
+            required
+            maxlength="100"
+        >
+    </label>
+    @error('username')
+        <p class="form-error">{{ $message }}</p>
+    @enderror
+
+    <label class="form-field">
+        <span>Email</span>
+        <input
+            type="email"
+            name="email"
+            value="{{ old('email', $user->email) }}"
+            required
+            maxlength="255"
+        >
+    </label>
+    @error('email')
+        <p class="form-error">{{ $message }}</p>
+    @enderror
+
+    <button type="submit">Save profile</button>
+</form>
     </section>
 
     <div class="profile-stats">
