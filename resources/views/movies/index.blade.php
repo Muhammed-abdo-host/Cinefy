@@ -3,7 +3,7 @@
     <h1>Discover movies</h1>
     <p class="subtitle">Discover your next favorite movie.</p>
 </section>
-<form class="filters" method="GET" action="route('movies.index')">
+<form class="filters" method="GET" action="{{ route('movies.index') }}">
     <label class="filter-field">
         <span>Search by title</span>
         <input
@@ -45,7 +45,7 @@
 </label>
 
     <button type="submit">Search</button>
-    <a class="clear-filters" href="{{ route('home') }}">Clear</a>
+<a class="clear-filters" href="{{ route('movies.index') }}">Clear</a>
 </form>
     <main class="movies">
         @forelse ($movies as $movie)
