@@ -1,6 +1,8 @@
 <x-layout title="Manage genres — CineFy">
     <section class="page-heading">
+        <p class="eyebrow">The library desk</p>
         <h1>Manage genres</h1>
+        <p class="admin-page-description">Organize movies into clear, easy-to-browse collections.</p>
 
         @if (session('status'))
             <p class="status-message">{{ session('status') }}</p>

@@ -1,6 +1,8 @@
 <x-layout title="Register — CineFy">
     <section class="auth-card">
+        <p class="eyebrow">A place for your favorites</p>
         <h1>Create account</h1>
+        <p class="auth-description">Build your CineFy journal and keep the films you love close.</p>
 
         @if ($errors->any())
             <div class="form-errors">

@@ -1,6 +1,8 @@
 <x-layout title="Manage movies — CineFy">
     <section class="page-heading">
+        <p class="eyebrow">The library desk</p>
         <h1>Manage movies</h1>
+        <p class="admin-page-description">Keep the collection current and ready to explore.</p>
 
         @if (session('status'))
             <p class="status-message">{{ session('status') }}</p>

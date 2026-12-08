@@ -1,6 +1,8 @@
 <x-layout title="Log in — CineFy">
     <section class="auth-card">
+        <p class="eyebrow">Your film journal</p>
         <h1>Log in</h1>
+        <p class="auth-description">Pick up where your movie story left off.</p>
 
         @if ($errors->any())
             <div class="form-errors">

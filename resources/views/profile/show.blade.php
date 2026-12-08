@@ -1,5 +1,6 @@
 <x-layout :title="$user->username . ' — CineFy'">
     <section class="profile-heading">
+        <p class="eyebrow">Your CineFy journal</p>
         <h1>{{ $user->username }}'s profile</h1>
         <p>{{ $user->email }}</p>
 
