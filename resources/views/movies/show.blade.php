@@ -1,5 +1,7 @@
 <x-layout :title="$movie->title . ' — CineFy'">
-    <p><a href="{{ route('home') }}">← Back to movies</a></p>
+    <p>
+    <a href="{{ route('movies.index') }}">← Back to movies</a>
+    </p>
 
     <main class="movie-detail">
         <div class="poster">
@@ -83,6 +85,44 @@
 </div>
         </section>
     </main>
+    @if ($relatedMovies->isNotEmpty())
+    <section class="related-movies">
+        <h2>More like this</h2>
+
+        <div class="movies">
+            @foreach ($relatedMovies as $relatedMovie)
+                <article class="card">
+                    <div class="poster">
+                        @if (file_exists(public_path($relatedMovie->poster)))
+                            <img
+                                src="{{ asset($relatedMovie->poster) }}"
+                                alt="Poster for {{ $relatedMovie->title }}"
+                            >
+                        @else
+                            <span>🎬 Poster coming soon</span>
+                        @endif
+                    </div>
+
+                    <div class="details">
+                        <h3>
+                            <a
+                                class="movie-link"
+                                href="{{ route('movies.show', $relatedMovie->slug) }}"
+                            >
+                                {{ $relatedMovie->title }}
+                            </a>
+                        </h3>
+
+                        <div class="meta">
+                            <div>{{ $relatedMovie->genre->name }} · {{ $relatedMovie->release_year }}</div>
+                            <div>{{ $relatedMovie->duration }} minutes</div>
+                        </div>
+                    </div>
+                </article>
+            @endforeach
+        </div>
+    </section>
+@endif
     <section class="comments-section">
     <h2>Comments ({{ $comments->total() }})</h2>
 

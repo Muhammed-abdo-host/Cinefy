@@ -14,8 +14,7 @@
             <a class="brand" href="{{ route('home') }}">CineFy</a>
 
             <nav class="site-nav">
-    <a href="{{ route('home') }}">Movies</a>
-
+<a href="{{ route('movies.index') }}">Movies</a>
     @guest
         <a href="{{ route('login') }}">Log in</a>
         <a href="{{ route('register') }}">Register</a>
@@ -31,6 +30,10 @@
             @csrf
             <button type="submit">Log out</button>
         </form>
+        @if (auth()->user()->is_admin)
+    <a href="{{ route('admin.movies.index') }}">Manage movies</a>
+    <a href="{{ route('admin.genres.index') }}">Manage genres</a>
+@endif
     @endauth
 </nav>
         </header>

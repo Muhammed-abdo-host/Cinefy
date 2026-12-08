@@ -23,11 +23,21 @@ public function index(Request $request)
     if ($genreId) {
         $query->where('genre_id', $genreId);
     }
+$sort = $request->input('sort', 'title');
 
-    $movies = $query
-        ->orderBy('title')
-        ->paginate(12)
-        ->withQueryString();
+$sortOptions = [
+    'title' => ['title', 'asc'],
+    'newest' => ['release_year', 'desc'],
+    'oldest' => ['release_year', 'asc'],
+];
+
+[$column, $direction] = $sortOptions[$sort] ?? $sortOptions['title'];
+
+$movies = $query
+    ->orderBy($column, $direction)
+    ->orderBy('title')
+    ->paginate(12)
+    ->withQueryString();
 
     $genres = Genre::orderBy('name')->get();
 
@@ -37,23 +47,37 @@ public function show(Movie $movie)
 {
     $movie->load('genre');
 
+    $relatedMovies = Movie::with('genre')
+        ->where('genre_id', $movie->genre_id)
+        ->where('id', '!=', $movie->id)
+        ->orderByDesc('release_year')
+        ->limit(4)
+        ->get();
+
     $averageRating = $movie->ratings()->avg('rating_value');
 
     $myRating = $movie->ratings()
         ->where('user_id', auth()->id())
         ->value('rating_value');
 
-        $comments = $movie->comments()
-    ->with('user')
-    ->latest()
-    ->paginate(10);
+    $comments = $movie->comments()
+        ->with('user')
+        ->latest()
+        ->paginate(10);
 
-$isFavorite = auth()->check()
-    && auth()->user()->favorites()
-        ->where('movie_id', $movie->id)
-        ->exists();
+    $isFavorite = auth()->check()
+        && auth()->user()->favorites()
+            ->where('movie_id', $movie->id)
+            ->exists();
 
-    return view('movies.show', compact('movie', 'averageRating', 'myRating','comments','isFavorite'));
+    return view('movies.show', compact(
+        'movie',
+        'relatedMovies',
+        'averageRating',
+        'myRating',
+        'comments',
+        'isFavorite'
+    ));
 }
 
 }

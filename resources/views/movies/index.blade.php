@@ -3,7 +3,7 @@
     <h1>Discover movies</h1>
     <p class="subtitle">Discover your next favorite movie.</p>
 </section>
-<form class="filters" method="GET" action="{{ route('home') }}">
+<form class="filters" method="GET" action="route('movies.index')">
     <label class="filter-field">
         <span>Search by title</span>
         <input
@@ -29,6 +29,20 @@
             @endforeach
         </select>
     </label>
+    <label class="filter-field">
+    <span>Sort by</span>
+    <select name="sort">
+        <option value="title" @selected(request('sort', 'title') === 'title')>
+            Title
+        </option>
+        <option value="newest" @selected(request('sort') === 'newest')>
+            Newest
+        </option>
+        <option value="oldest" @selected(request('sort') === 'oldest')>
+            Oldest
+        </option>
+    </select>
+</label>
 
     <button type="submit">Search</button>
     <a class="clear-filters" href="{{ route('home') }}">Clear</a>
